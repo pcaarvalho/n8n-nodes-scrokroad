@@ -1,0 +1,29 @@
+{
+	"node": "n8n-nodes-scrokroad.lmChatScrokroad",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": [
+		"AI"
+	],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://scrokroad.com/docs/authentication"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/pcaarvalho/n8n-nodes-scrokroad#readme"
+			}
+		]
+	},
+	"subcategories": {
+		"AI": [
+			"Language Models",
+			"Root Nodes"
+		],
+		"Language Models": [
+			"Chat Models (Recommended)"
+		]
+	}
+}
