@@ -10,6 +10,11 @@ import { supplyModel } from '@n8n/ai-node-sdk';
 
 import { effortFor, modelOptions, type ScrokroadModel } from './reasoning';
 
+// Keep in step with package.json. Names this node's traffic so Scrokroad can count calls per integration (a label,
+// not tracking).
+export const NODE_VERSION = '0.1.1';
+export const CLIENT_ID = `scrokroad-n8n/${NODE_VERSION}`;
+
 type ModelOptions = {
 	temperature?: number;
 	maxTokens?: number;
@@ -160,6 +165,8 @@ export class LmChatScrokroad implements INodeType {
 			timeout: options.timeout,
 			maxRetries: options.maxRetries,
 			streamUsage: true,
+			// LangChain JS overwrites the User-Agent with its own, so the node names itself in X-Title.
+			defaultHeaders: { 'X-Title': CLIENT_ID },
 			// Sent at the top level of the Chat Completions body, as the Scrokroad API expects.
 			additionalParams: effort ? { reasoning_effort: effort } : undefined,
 		});

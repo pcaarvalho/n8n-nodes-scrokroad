@@ -10,7 +10,7 @@ function server() {
 		let body = '';
 		req.on('data', (c) => (body += c));
 		req.on('end', () => {
-			seen.push({ url: req.url, auth: req.headers.authorization, body: body ? JSON.parse(body) : null });
+			seen.push({ url: req.url, auth: req.headers.authorization, xt: req.headers['x-title'], body: body ? JSON.parse(body) : null });
 			res.setHeader('content-type', 'application/json');
 			res.end(JSON.stringify({
 				id: 'x', object: 'chat.completion', created: 0, model: 'm',
@@ -34,6 +34,8 @@ test('chat request: path, bearer key, model, clamped reasoning_effort at the top
 		assert.equal(seen[0].body.model, 'qwen4-35b-uncensored');
 		assert.equal(seen[0].body.reasoning_effort, 'low');
 		assert.equal(seen[0].body.max_tokens, 64);
+		const { version } = require('../package.json');
+		assert.equal(seen[0].xt, `scrokroad-n8n/${version}`);
 	} finally {
 		srv.close();
 	}
