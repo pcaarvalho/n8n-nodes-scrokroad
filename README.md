@@ -34,6 +34,16 @@ Options:
 
 Tool calling works with the AI Agent's tools.
 
+## Example workflow
+
+[`examples/ai-agent-calculator.json`](https://github.com/pcaarvalho/n8n-nodes-scrokroad/blob/main/examples/ai-agent-calculator.json): Webhook → AI Agent with **Scrokroad Chat Model** (`qwen4-35b-uncensored`, Reasoning Effort Medium) and the **Calculator** tool. Import it, select your Scrokroad credential on the model node, activate it, then:
+
+```bash
+curl -G http://localhost:5678/webhook/scrokroad-agent --data-urlencode "q=Use the calculator tool to compute 1234 * 5678, then answer with just the number."
+```
+
+The agent calls the Calculator and answers `7006652`.
+
 ## Compatibility
 
 Built with `@n8n/node-cli` 1.6.5 on the n8n AI node SDK (`aiNodeSdkVersion` 1). Tested on n8n 2.50.16: credential test, model list, a Basic LLM Chain, and an AI Agent with the Calculator tool.

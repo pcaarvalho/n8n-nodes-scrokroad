@@ -1,0 +1,44 @@
+{
+  "name": "Scrokroad Chat Model: AI Agent with a tool",
+  "nodes": [
+    {
+      "id": "2c1e7a10-0001-4b6f-8d2a-000000000001",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [0, 0],
+      "webhookId": "scrokroad-agent",
+      "parameters": { "httpMethod": "GET", "path": "scrokroad-agent", "responseMode": "lastNode", "options": {} }
+    },
+    {
+      "id": "2c1e7a10-0002-4b6f-8d2a-000000000002",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [300, 0],
+      "parameters": { "promptType": "define", "text": "={{ $json.query.q }}", "options": {} }
+    },
+    {
+      "id": "2c1e7a10-0003-4b6f-8d2a-000000000003",
+      "name": "Scrokroad Chat Model",
+      "type": "n8n-nodes-scrokroad.lmChatScrokroad",
+      "typeVersion": 1,
+      "position": [300, 200],
+      "parameters": { "model": "qwen4-35b-uncensored", "options": { "reasoningEffort": "medium", "maxTokens": 1024 } }
+    },
+    {
+      "id": "2c1e7a10-0004-4b6f-8d2a-000000000004",
+      "name": "Calculator",
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [500, 200],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Webhook": { "main": [[{ "node": "AI Agent", "type": "main", "index": 0 }]] },
+    "Scrokroad Chat Model": { "ai_languageModel": [[{ "node": "AI Agent", "type": "ai_languageModel", "index": 0 }]] },
+    "Calculator": { "ai_tool": [[{ "node": "AI Agent", "type": "ai_tool", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}
