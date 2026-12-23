@@ -10,9 +10,11 @@ Scrokroad serves open-weight models, including uncensored variants, through one 
 
 In n8n: **Settings → Community Nodes → Install**, then enter `n8n-nodes-scrokroad`. See the n8n [community nodes installation guide](https://docs.n8n.io/integrations/community-nodes/installation/).
 
+n8n has not verified this package yet. n8n 3.x installs and loads unverified community packages only when the instance sets `N8N_UNVERIFIED_PACKAGES_ENABLED=true` (the default is false). If you cannot change that, use n8n's own OpenAI node: see [Without this node](#without-this-node).
+
 ## Credentials
 
-1. Create an API key in the Scrokroad console. Credits are prepaid; a per-key spend limit is optional.
+1. [Create a Scrokroad account](https://scrokroad.com/signup?utm_source=npm&utm_medium=package&utm_campaign=n8n-node&utm_content=readme), then a key under [API keys](https://scrokroad.com/dashboard/keys): it is free and shown once. A new account starts at $0, and a call without credit returns `402`: add credits, from $5, under **Billing**. An account that has never paid can claim one small trial credit in the playground while it is available. No card needed. A per-key spend limit is optional.
 2. In n8n, add a **Scrokroad API** credential and paste the key. Leave **Base URL** as `https://api.scrokroad.com/v1`.
 3. **Test** calls `GET /models`, which lists the models your key can call and runs no inference, so it costs nothing.
 
@@ -33,6 +35,10 @@ Options:
 | Timeout | Per request, in milliseconds. |
 
 Tool calling works with the AI Agent's tools.
+
+### When a reply is cut
+
+If the reply reaches the token limit, the API still answers 200. On n8n 2.50.18, the Basic LLM Chain and the AI Agent then finish as **success** with the cut text and no warning (tested with the OpenAI Chat Model node). If the next step depends on a complete answer, ask for JSON and add a **Structured Output Parser**: a cut answer then stops the workflow with an error. The reason is also in the model node's own output, as `finish_reason: "length"`.
 
 ## Example workflow
 
