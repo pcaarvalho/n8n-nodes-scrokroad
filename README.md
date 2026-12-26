@@ -14,7 +14,7 @@ n8n has not verified this package yet. n8n 3.x installs and loads unverified com
 
 ## Credentials
 
-1. [Create a Scrokroad account](https://scrokroad.com/signup?utm_source=npm&utm_medium=package&utm_campaign=n8n-node&utm_content=readme), then a key under [API keys](https://scrokroad.com/dashboard/keys): it is free and shown once. A new account starts at $0, and a call without credit returns `402`: add credits, from $5, under **Billing**. A per-key spend limit is optional.
+1. [Create a Scrokroad account](https://scrokroad.com/signup?utm_source=npm&utm_medium=package&utm_campaign=n8n-node&utm_content=readme), then a key under [API keys](https://scrokroad.com/dashboard/keys?utm_source=npm&utm_medium=package&utm_campaign=n8n-node&utm_content=readme): it is free and shown once. A new account starts at $0, and a call without credit returns `402`: add credits, from $5, under **Billing**. A per-key spend limit is optional.
 2. In n8n, add a **Scrokroad API** credential and paste the key. Leave **Base URL** as `https://api.scrokroad.com/v1`.
 3. **Test** calls `GET /models`, which lists the models your key can call and runs no inference, so it costs nothing.
 

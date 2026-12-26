@@ -12,7 +12,7 @@ export class ScrokroadApi implements ICredentialType {
 
 	displayName = 'Scrokroad API';
 
-	documentationUrl = 'https://scrokroad.com/docs/authentication';
+	documentationUrl = 'https://scrokroad.com/docs/authentication?utm_source=n8n&utm_medium=plugin&utm_campaign=n8n-node&utm_content=credentials';
 
 	icon: Icon = { light: 'file:../icons/scrokroad.svg', dark: 'file:../icons/scrokroad.dark.svg' };
 
