@@ -1,6 +1,6 @@
 # n8n-nodes-scrokroad
 
-An n8n community node that adds **Scrokroad Chat Model**, a chat model for n8n's AI Agent, Basic LLM Chain and the other AI root nodes, backed by [Scrokroad](https://scrokroad.com/?utm_source=npm&utm_medium=package&utm_campaign=n8n-node&utm_content=readme).
+Use uncensored DeepSeek, GLM, Kimi and Qwen models by API in n8n. This community node adds **Scrokroad Chat Model**, a chat model for n8n's AI Agent, Basic LLM Chain and the other AI root nodes, backed by [Scrokroad](https://scrokroad.com/?utm_source=npm&utm_medium=package&utm_campaign=n8n-node&utm_content=readme).
 
 Scrokroad serves open-weight models, including uncensored variants, through one OpenAI-compatible API (`https://api.scrokroad.com/v1`) on prepaid USD credits. Use of uncensored models is governed by the [Acceptable Use Policy](https://scrokroad.com/acceptable-use?utm_source=npm&utm_medium=package&utm_campaign=n8n-node&utm_content=readme).
 
